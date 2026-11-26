@@ -1,6 +1,6 @@
 import {postRequest} from "./axios";
 
-export const getPokemonDetailsQuery = (name: string) => ({
+export const getPokemonCardDetailsQuery = (name: string) => ({
     operationName: "fetchPokemonDetails",
     query: `query fetchPokemonDetails($name: String!) {
       pokemon(name: $name) {
@@ -24,7 +24,7 @@ export const fetchPokemonDetails = async (name: string) => {
     try {
         const response = await postRequest(
             "https://graphql-pokeapi.graphcdn.app/",
-            getPokemonDetailsQuery(name),
+            getPokemonCardDetailsQuery(name),
             {
                 "content-type": "application/json",
             }

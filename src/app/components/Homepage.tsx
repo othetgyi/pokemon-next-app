@@ -2,7 +2,7 @@
 
 import {useState, useEffect} from "react";
 import {fetchPokemonList, Pokemon} from "@/app/api/fetchPokemonList";
-import {fetchPokemonDetails} from "@/app/api/fetchPokemonDetails";
+import {fetchPokemonCardDetails} from "@/app/api/fetchPokemonCardDetails";
 import {fetchImageUrl} from "@/app/api/fetchImageUrl";
 import {fetchPokemonByType} from "@/app/api/fetchPokemonByType";
 import Image from "next/image";
@@ -34,7 +34,7 @@ const Homepage = () => {
 
       const pokemonDetails = await Promise.all(
           pokemonList.map((pokemon: Pokemon) =>
-              fetchPokemonDetails(pokemon.name)
+              fetchPokemonCardDetails(pokemon.name)
               .catch(error => {
                 console.error(`Failed to fetch ${pokemon.name}:`, error);
                 return null;
@@ -84,7 +84,7 @@ const Homepage = () => {
     setIsSearching(true);
 
     try {
-      const result = await fetchPokemonDetails(pokemonName);
+      const result = await fetchPokemonCardDetails(pokemonName);
       const pokemonImage = await fetchImageUrl(result.data.pokemon.name);
       result.data.pokemon.dreamworld = pokemonImage;
       setPokemonData([result.data.pokemon]);
@@ -131,7 +131,7 @@ const Homepage = () => {
 
       try {
         const pokemonTypeListDetails = await Promise.all(pokemonListByType.data.pokemon.map(async (pokemon: PokemonType) => {
-          const details = await fetchPokemonDetails(pokemon.name);
+          const details = await fetchPokemonCardDetails(pokemon.name);
           const dreamworld = await fetchImageUrl(details.data.pokemon.name);
           return {...details.data.pokemon, dreamworld}
         }));

@@ -3,15 +3,15 @@
 import * as React from 'react';
 import Image from "next/image";
 import {useParams} from "next/navigation";
-import {DetailsCard} from "@/app/components/DetailsCard";
+import {PokemonStats} from "@/app/components/PokemonStats";
 import {useEffect, useState} from "react";
-import {Details, fetchPokemonPageDetails} from "@/app/api/fetchPokemonPageDetails";
+import {PokemonPageDetails, fetchPokemonPageDetails} from "@/app/api/fetchPokemonPageDetails";
 import {fetchImageUrl} from "@/app/api/fetchImageUrl";
 
 
-export const DetailsPage = () => {
+export const PokemonDetails = () => {
     const {name} = useParams<{ name: string }>();
-    const [details, setDetails] = useState<Details>();
+    const [details, setDetails] = useState<PokemonPageDetails>();
     const [image, setImage] = useState<string>();
 
     useEffect(() => {
@@ -43,7 +43,7 @@ export const DetailsPage = () => {
                     height={150}
                     className="size-28"
                 />}
-                {details && <DetailsCard details={details}/>}
+                {details && <PokemonStats details={details}/>}
             </div>
         </div>
     )

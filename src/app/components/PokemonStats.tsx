@@ -1,10 +1,10 @@
 "use client";
 
-import {Details} from "@/app/api/fetchPokemonPageDetails";
+import {PokemonPageDetails} from "@/app/api/fetchPokemonPageDetails";
 import Label from "@/app/components/Label";
 
 
-export const DetailsCard = ({details}: { details: Details }) => {
+export const PokemonStats = ({details}: { details: PokemonPageDetails }) => {
 
 
     return (

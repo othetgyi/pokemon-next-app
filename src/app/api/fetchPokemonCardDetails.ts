@@ -1,8 +1,8 @@
 import {postRequest} from "./axios";
 
 export const getPokemonCardDetailsQuery = (name: string) => ({
-    operationName: "fetchPokemonDetails",
-    query: `query fetchPokemonDetails($name: String!) {
+    operationName: "fetchPokemonCardDetails",
+    query: `query fetchPokemonCardDetails($name: String!) {
       pokemon(name: $name) {
           id
           name
@@ -20,7 +20,7 @@ export const getPokemonCardDetailsQuery = (name: string) => ({
     },
 });
 
-export const fetchPokemonDetails = async (name: string) => {
+export const fetchPokemonCardDetails = async (name: string) => {
     try {
         const response = await postRequest(
             "https://graphql-pokeapi.graphcdn.app/",
@@ -37,7 +37,7 @@ export const fetchPokemonDetails = async (name: string) => {
         return response;
     } catch (error) {
         throw new Error(
-            `Failed to fetch details for ${name}: ${error instanceof Error ? error.message : 'Unknown error'}`
+            `Failed to fetch card details for ${name}: ${error instanceof Error ? error.message : 'Unknown error'}`
         );
     }
 }

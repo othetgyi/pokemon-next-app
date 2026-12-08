@@ -1,6 +1,6 @@
 import {postRequest} from "@/app/api/axios";
 
-export type Details = {
+export type PokemonPageDetails = {
     name: string;
     id: number;
     height: number;
@@ -80,7 +80,6 @@ export const fetchPokemonPageDetails = async (name: string) => {
                 "content-type": "application/json",
             }
         )
-        console.log("GraphQL response", response);
 
         if (!response?.data?.pokemon?.length) {
             throw new Error(`No data returned for Pokemon: ${name}${response?.errors ? ` - ${JSON.stringify(response.errors)}` : ''}`)
@@ -89,7 +88,7 @@ export const fetchPokemonPageDetails = async (name: string) => {
         return response;
     } catch (error) {
         throw new Error(
-            `Failed to fetch details for ${name}: ${error instanceof Error ? error.message : 'Unknown error'}`
+            `Failed to fetch page details for ${name}: ${error instanceof Error ? error.message : 'Unknown error'}`
         )
 
     }
